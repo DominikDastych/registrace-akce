@@ -6,9 +6,10 @@ use App\Models\Event;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/** Testy veřejného katalogu – zejména že neveřejné akce nejsou vidět. */
 class PublicCatalogTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase; // každý test běží nad čistou databází (v paměti)
 
     public function test_catalog_shows_only_published_future_events(): void
     {
@@ -23,6 +24,7 @@ class PublicCatalogTest extends TestCase
             ->assertDontSee('Minulá akce');
     }
 
+    /** Povinný test: neveřejná akce nemá veřejný detail. */
     public function test_unpublished_event_detail_is_not_accessible(): void
     {
         $event = Event::factory()->unpublished()->create();
@@ -51,6 +53,7 @@ class PublicCatalogTest extends TestCase
 
     public function test_catalog_can_be_filtered_by_month_and_location(): void
     {
+        // Zafixujeme „dnešek“, aby test nezávisel na skutečném datu.
         $this->travelTo('2026-12-01 10:00:00');
 
         Event::factory()->create(['title' => 'Brno leden', 'location' => 'Brno', 'starts_at' => '2027-01-15 18:00']);

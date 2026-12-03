@@ -6,6 +6,7 @@ use App\Models\Event;
 use App\Models\Registration;
 use Illuminate\Database\Seeder;
 
+/** Naplní databázi ukázkovými akcemi a registracemi. */
 class EventSeeder extends Seeder
 {
     public function run(): void

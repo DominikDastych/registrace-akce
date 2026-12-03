@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/** Validace registračního formuláře na detailu akce. */
 class RegistrationRequest extends FormRequest
 {
     /** Registrovat se lze jen na publikovanou budoucí akci. */
@@ -13,11 +14,16 @@ class RegistrationRequest extends FormRequest
         return $this->route('event')->isPublic();
     }
 
+    /** Místo výchozí chyby 403 vrátíme 404 – neveřejná akce navenek „neexistuje“. */
     protected function failedAuthorization(): never
     {
         abort(404);
     }
 
+    /**
+     * E-mail sjednotíme (malá písmena, bez mezer), aby "Jan@Example.com"
+     * a "jan@example.com" byly považovány za stejnou adresu.
+     */
     protected function prepareForValidation(): void
     {
         $this->merge(['email' => mb_strtolower(trim((string) $this->input('email')))]);
@@ -29,8 +35,10 @@ class RegistrationRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'email' => [
                 'required',
-                'email',
+                'email',     // e-mail musí být platný
                 'max:255',
+                // Stejný e-mail se nesmí na JEDNU akci registrovat dvakrát
+                // (na jinou akci už ano – proto podmínka where event_id).
                 Rule::unique('registrations', 'email')->where('event_id', $this->route('event')->id),
             ],
         ];

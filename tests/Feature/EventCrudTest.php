@@ -6,9 +6,10 @@ use App\Models\Event;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/** Testy správy akcí (CRUD) a validace formuláře. */
 class EventCrudTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase; // každý test běží nad čistou databází (v paměti)
 
     public function test_event_pages_render(): void
     {

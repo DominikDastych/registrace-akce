@@ -1,3 +1,5 @@
+{{-- Sdílená pole formuláře akce – vkládá se do create i edit přes @include.
+     old('pole', výchozí) = po chybě validace zachová, co uživatel napsal. --}}
 <div class="field">
     <label for="title">Název *</label>
     <input type="text" id="title" name="title" value="{{ old('title', $event->title) }}" required>

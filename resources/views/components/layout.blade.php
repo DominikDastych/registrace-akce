@@ -1,3 +1,4 @@
+{{-- Společné rozvržení všech stránek. Použití: <x-layout title="Nadpis">obsah</x-layout> --}}
 @props(['title' => null])
 <!DOCTYPE html>
 <html lang="cs">
@@ -19,11 +20,12 @@
     </header>
 
     <main class="container">
+        {{-- Flash zpráva po úspěšné akci (uložení, registrace…) --}}
         @if (session('status'))
             <div class="alert alert-success" role="status">{{ session('status') }}</div>
         @endif
 
-        {{ $slot }}
+        {{ $slot }} {{-- sem se vloží obsah konkrétní stránky --}}
     </main>
 </body>
 </html>

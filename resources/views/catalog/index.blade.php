@@ -1,6 +1,8 @@
+{{-- Veřejný katalog budoucích publikovaných akcí (CatalogController@index) --}}
 <x-layout title="Katalog akcí">
     <h1>Nadcházející akce</h1>
 
+    {{-- Filtr podle měsíce a místa – GET, aby šel výsledek sdílet odkazem --}}
     <form method="GET" action="{{ route('catalog.index') }}" class="filters">
         <div class="field">
             <label for="month">Měsíc</label>
@@ -26,6 +28,7 @@
     @if ($events->isEmpty())
         <p class="empty">Žádné akce neodpovídají zadání.</p>
     @else
+        {{-- Mřížka karet: počet sloupců se přizpůsobí šířce obrazovky --}}
         <div class="card-grid">
             @foreach ($events as $event)
                 <x-event-card :event="$event" />

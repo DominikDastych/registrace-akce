@@ -1,3 +1,4 @@
+{{-- Veřejný detail akce s registračním formulářem (CatalogController@show) --}}
 <x-layout :title="$event->title">
     <p><a href="{{ route('catalog.index') }}">&larr; Zpět na katalog</a></p>
 
@@ -15,15 +16,17 @@
         <section class="panel">
             <h2>Registrace</h2>
 
+            {{-- Plná kapacita → formulář se nezobrazí, registrace je uzavřena --}}
             @if ($event->isFull())
                 <div class="alert alert-error">Kapacita akce je naplněna, registrace je uzavřena.</div>
             @else
+                {{-- Chyba, když se místa zaplnila mezi načtením stránky a odesláním --}}
                 @error('capacity')
                     <div class="alert alert-error">{{ $message }}</div>
                 @enderror
 
                 <form method="POST" action="{{ route('registrations.store', $event) }}" novalidate>
-                    @csrf
+                    @csrf {{-- ochranný token proti CSRF útokům, Laravel ho vyžaduje u POST --}}
                     <div class="field">
                         <label for="name">Jméno</label>
                         <input type="text" id="name" name="name" value="{{ old('name') }}" required>

@@ -7,9 +7,10 @@ use App\Models\Registration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/** Testy registrací: úspěch, platný e-mail, duplicita a kapacita. */
 class RegistrationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase; // každý test běží nad čistou databází (v paměti)
 
     public function test_visitor_can_register_from_event_detail(): void
     {
@@ -36,6 +37,7 @@ class RegistrationTest extends TestCase
         $this->assertDatabaseCount('registrations', 0);
     }
 
+    /** Povinný test: duplicitní e-mail (i s jinou velikostí písmen) je odmítnut. */
     public function test_same_email_cannot_register_twice_for_one_event(): void
     {
         $event = Event::factory()->create();
@@ -59,6 +61,7 @@ class RegistrationTest extends TestCase
         $this->assertSame(1, $second->registrations()->count());
     }
 
+    /** Povinný test: při plné kapacitě se formulář nezobrazí a registrace se nevytvoří. */
     public function test_registration_is_closed_when_capacity_is_full(): void
     {
         $event = Event::factory()->capacity(2)->create();
