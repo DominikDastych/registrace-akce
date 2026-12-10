@@ -69,4 +69,14 @@ class PublicCatalogTest extends TestCase
         $this->get(route('catalog.index', ['month' => '2027-01', 'location' => 'Brno']))
             ->assertSee('Brno leden')->assertDontSee('Praha leden')->assertDontSee('Brno únor');
     }
+
+    /** Karta akce v katalogu vede rovnou na registrační formulář. */
+    public function test_event_card_links_to_registration_form(): void
+    {
+        $event = Event::factory()->create();
+
+        $this->get(route('catalog.index'))
+            ->assertSee(route('catalog.show', $event).'#registrace', false)
+            ->assertSee('Registrovat se');
+    }
 }

@@ -16,7 +16,7 @@ class RegistrationTest extends TestCase
     {
         $event = Event::factory()->capacity(5)->create();
 
-        $this->get(route('catalog.show', $event))->assertOk()->assertSee('Zbývá míst');
+        $this->get(route('catalog.show', $event))->assertOk()->assertSee("Zbývá míst")->assertSee("id=\"registrace\"", false);
 
         $this->post(route('registrations.store', $event), [
             'name' => 'Jan Novák',

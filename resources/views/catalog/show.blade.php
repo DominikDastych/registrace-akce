@@ -13,7 +13,8 @@
             </dl>
         </section>
 
-        <section class="panel">
+        {{-- id="registrace" – sem vede tlačítko „Registrovat se“ z karty v katalogu --}}
+        <section class="panel" id="registrace">
             <h2>Registrace</h2>
 
             {{-- Plná kapacita → formulář se nezobrazí, registrace je uzavřena --}}
@@ -29,7 +30,8 @@
                     @csrf {{-- ochranný token proti CSRF útokům, Laravel ho vyžaduje u POST --}}
                     <div class="field">
                         <label for="name">Jméno</label>
-                        <input type="text" id="name" name="name" value="{{ old('name') }}" required>
+                        {{-- autofocus = kurzor je hned v poli Jméno, lze rovnou psát --}}
+                        <input type="text" id="name" name="name" value="{{ old('name') }}" required autofocus>
                         @error('name') <p class="error">{{ $message }}</p> @enderror
                     </div>
                     <div class="field">

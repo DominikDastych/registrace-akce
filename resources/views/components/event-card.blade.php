@@ -10,6 +10,8 @@
 @php
     // Spočítáme jednou a použijeme níže (třída is-full + badge).
     $remaining = $event->remainingCapacity();
+    // Kam vede kliknutí na kartu – výchozí je veřejný detail akce.
+    $url = $href ?? route('catalog.show', $event);
 @endphp
 {{-- $attributes->class() spojí naše třídy s třídami předanými zvenku --}}
 <article {{ $attributes->class(['event-card', 'is-full' => $remaining === 0]) }}>
@@ -20,8 +22,8 @@
     </div>
     <div class="event-card__body">
         <h3 class="event-card__title">
-            {{-- Výchozí odkaz vede na veřejný detail akce --}}
-            <a href="{{ $href ?? route('catalog.show', $event) }}">{{ $event->title }}</a>
+            {{-- Třída card-link roztáhne odkaz přes celou kartu (klikací je celá karta) --}}
+            <a href="{{ $url }}" class="card-link">{{ $event->title }}</a>
         </h3>
         <p class="event-card__meta">
             <span>📍 {{ $event->location }}</span>
@@ -35,5 +37,9 @@
                 <span class="badge badge-free">Volná místa: {{ $remaining }} / {{ $event->capacity }}</span>
             @endif
         </p>
+        {{-- Tlačítko vede rovnou na formulář (#registrace) v detailu akce --}}
+        @if ($remaining > 0)
+            <a href="{{ $url }}#registrace" class="btn btn-small event-card__cta">Registrovat se</a>
+        @endif
     </div>
 </article>

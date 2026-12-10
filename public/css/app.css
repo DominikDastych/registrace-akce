@@ -41,7 +41,7 @@ h1 { font-size: 1.75rem; margin: 1.25rem 0 1rem; }
 
 /* Responzivní karta akce */
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-.event-card { display: flex; gap: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; transition: box-shadow .15s; }
+.event-card { position: relative; display: flex; gap: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; transition: box-shadow .15s; }
 .event-card:hover { box-shadow: 0 4px 14px rgba(20, 30, 60, .08); }
 .event-card.is-full { opacity: .75; }
 .event-card__date { flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #eef2fd; color: var(--primary); border-radius: 8px; padding: .5rem; text-align: center; }
@@ -52,6 +52,14 @@ h1 { font-size: 1.75rem; margin: 1.25rem 0 1rem; }
 .event-card__title a { color: var(--text); text-decoration: none; }
 .event-card__meta { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin: 0 0 .5rem; color: var(--muted); font-size: .9rem; }
 .event-card__capacity { margin: 0; }
+/* Celá karta je klikací: neviditelná vrstva odkazu přes celou kartu */
+.card-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.event-card { cursor: pointer; }
+.event-card:hover .event-card__title a { color: var(--primary); }
+/* Tlačítko leží nad roztaženým odkazem, aby šlo kliknout samostatně */
+.event-card__cta { position: relative; z-index: 1; margin-top: .75rem; }
+.btn-small { padding: .4rem .85rem; font-size: .9rem; }
+html { scroll-behavior: smooth; }
 @media (max-width: 480px) {
     .event-card { flex-direction: column; }
     .event-card__date { flex-direction: row; gap: .4rem; flex-basis: auto; justify-content: flex-start; }
